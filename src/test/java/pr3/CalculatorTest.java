@@ -7,7 +7,6 @@ public class CalculatorTest {
 
     private final Calculator calculator = new Calculator();
 
-    // 1. Перевірка базових операцій
     @Test
     public void testBasicOperations() throws InvalidInputException {
         Assertions.assertEquals(10.0, calculator.add(6.0, 4.0));
@@ -17,7 +16,6 @@ public class CalculatorTest {
         Assertions.assertEquals(4.0, calculator.sqrt(16.0));
     }
 
-    // 2. Тест на ділення на нуль (ArithmeticException)
     @Test
     public void testDivisionByZero() {
         Assertions.assertThrows(ArithmeticException.class, () -> {
@@ -25,7 +23,6 @@ public class CalculatorTest {
         });
     }
 
-    // 3. Тест на невірні вхідні дані (рядок замість числа)
     @Test
     public void testInvalidStringInput() {
         Assertions.assertThrows(InvalidInputException.class, () -> {
@@ -33,15 +30,12 @@ public class CalculatorTest {
         });
     }
 
-    // 4. Тести на власне виключення (InvalidInputException)
     @Test
     public void testCustomInvalidInputException() {
-        // Від'ємне число для квадратного кореня
         Assertions.assertThrows(InvalidInputException.class, () -> {
             calculator.sqrt(-9.0);
         });
 
-        // Некоректне число (NaN) в арифметичній операції
         Assertions.assertThrows(InvalidInputException.class, () -> {
             calculator.add(Double.NaN, 5.0);
         });
